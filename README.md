@@ -1,60 +1,24 @@
-# Internlytic Developer Starter Kit
+name: Quality Checks
 
-A beginner-friendly open-source repository
-template designed to help developers start
-projects with professional GitHub practices.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
-## About the Project
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
 
-The Internlytic Developer Starter Kit provides
-a standardized structure for software projects.
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
 
-It includes documentation, contribution
-guidelines, issue templates, pull request
-templates, and automated development workflows.
+      - name: Check README exists
+        run: test -f README.md
 
-## Project Objectives
-
-- Promote clean repository organization.
-- Encourage open-source collaboration.
-- Standardize bug reporting and feature requests.
-- Improve documentation quality.
-- Introduce automated project validation.
-- Help beginners understand GitHub workflows.
-
-## Features
-
-- Organized project directories.
-- MIT License.
-- Beginner-friendly documentation.
-- Bug Report issue form.
-- Feature Request issue form.
-- Pull Request template.
-- Contribution guidelines.
-- Code of Conduct.
-- GitHub Actions automation.
-
-## Project Structure
-
-```text
-internlytic-developer-starter-kit/
-|
-|-- .github/
-|   |-- ISSUE_TEMPLATE/
-|   |   |-- bug_report.yml
-|   |   |-- feature_request.yml
-|   |
-|   |-- workflows/
-|   |-- PULL_REQUEST_TEMPLATE.md
-|
-|-- assets/
-|-- docs/
-|-- examples/
-|-- src/
-|
-|-- README.md
-|-- CONTRIBUTING.md
-|-- CODE_OF_CONDUCT.md
-|-- LICENSE
-|-- .gitignore
-GitHub Actions quality checks are enabled.
+      - name: Check required files
+        run: |
+          test -f CONTRIBUTING.md
+          test -f CODE_OF_CONDUCT.md
+          test -f LICENSE

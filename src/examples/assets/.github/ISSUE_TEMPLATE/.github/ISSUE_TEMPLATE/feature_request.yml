@@ -1,0 +1,45 @@
+name: Feature Request
+description: Suggest a new feature or improvement.
+title: "[FEATURE]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting an improvement!
+
+  - type: input
+    id: summary
+    attributes:
+      label: Feature Title
+      description: Give your proposed feature a name.
+      placeholder: Enter feature title
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What problem does this feature solve?
+      placeholder: Explain the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe your suggested solution.
+      placeholder: Explain your idea.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Describe any alternative solutions.
+      placeholder: Optional alternatives.
+    validations:
+      required: false

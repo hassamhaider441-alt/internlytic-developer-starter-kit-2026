@@ -19,6 +19,11 @@ jobs:
 
       - name: Check required files
         run: |
-          test -f CONTRIBUTING.md
-          test -f CODE_OF_CONDUCT.md
-          test -f LICENSE
+          for file in CONTRIBUTING.md CODE_OF_CONDUCT.md LICENSE; do
+            if [ -f "$file" ]; then
+              echo "Found: $file"
+            else
+              echo "::error::Missing file: $file"
+              exit 1
+            fi
+          done

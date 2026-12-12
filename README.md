@@ -57,3 +57,4 @@ internlytic-developer-starter-kit/
 |-- CODE_OF_CONDUCT.md
 |-- LICENSE
 |-- .gitignore
+GitHub Actions quality checks are enabled.

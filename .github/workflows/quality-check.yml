@@ -14,16 +14,30 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Check README exists
-        run: test -f README.md
-
       - name: Check required files
         run: |
-          for file in CONTRIBUTING.md CODE_OF_CONDUCT.md LICENSE; do
-            if [ -f "$file" ]; then
-              echo "Found: $file"
-            else
-              echo "::error::Missing file: $file"
-              exit 1
-            fi
-          done
+          test -f README.md
+          test -f CONTRIBUTING.md
+          test -f CODE_OF_CONDUCT.md
+          test -f LICENSE
+
+      - name: Check GitHub templates
+        run: |
+          test -f .github/ISSUE_TEMPLATE/bug_report.yml
+          test -f .github/ISSUE_TEMPLATE/feature_request.yml
+          test -f .github/PULL_REQUEST_TEMPLATE.md
+
+      - name: Check Markdown formatting
+        uses: DavidAnson/markdownlint-cli2-action@v20
+        with:
+          globs: '**/*.md'
+
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress '**/*.md'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate workflow
+        run: echo "Pull request and repository quality checks completed."

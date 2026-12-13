@@ -9,6 +9,7 @@ body:
     attributes:
       value: |
         Thank you for suggesting a new feature!
+        Please provide the details below.
 
   - type: textarea
     id: problem
@@ -31,8 +32,9 @@ body:
   - type: textarea
     id: alternatives
     attributes:
-      label: Alternatives
+      label: Alternative Solutions
       description: Have you considered other solutions?
+      placeholder: Describe alternatives.
     validations:
       required: false
 
@@ -40,6 +42,7 @@ body:
     id: additional
     attributes:
       label: Additional Information
-      description: Add any extra details.
+      description: Add screenshots or other useful details.
+      placeholder: Additional context.
     validations:
       required: false
